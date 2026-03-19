@@ -52,7 +52,7 @@ jobs:
     env:
       AZURE_CONTAINER_REGISTRY: aravindreact
       RESOURCE_GROUP: 1-fa5732f1-playground-sandbox
-      CONTAINER_APP_NAME: devops-aravindreact-container-app
+      CONTAINER_APP_NAME: devopsaravindreact
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
