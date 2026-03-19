@@ -1,0 +1,25 @@
+name: React CI/CD Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+      - name: Install dependencies and build up
+        run: npm ci
+      - name: Build the app
+        run: npm run build
+      - name: Build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: React build artifacts
+          path: ./dist
