@@ -35,3 +35,8 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: npm ci
+      - name: download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: React build artifacts
+          path: ./dist
